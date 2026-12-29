@@ -44,7 +44,7 @@ from pipeline.thumbnails import make_thumbnails
 STUDIO = PROJECT_ROOT
 DIRS = {name: STUDIO / name for name in ("inbox", "processing", "failed", "output", "logs")}
 STAGE_ORDER = ["audio", "images", "video", "compose", "render", "thumbnails"]
-CLI = STUDIO.name                                   # "studio", "studio2", ...: the command and service name
+CLI = "studio"                                      # the command and service name (independent of the folder name)
 LOCK = Path.home() / ".cache" / "studio" / "gpu.lock"   # ONE lock for every studio on this machine: they share the GPU
 STATUS = STUDIO / "logs" / "status.json"
 

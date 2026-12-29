@@ -1,4 +1,4 @@
-"""Several studio instances (studio, studio2, ...) share ComfyUI and the GPU but never each other's files."""
+"""Several studio instances (studio, channel2, ...) share ComfyUI and the GPU but never each other's files."""
 from pathlib import Path
 
 from pipeline.config import Config, TTSConfig
@@ -25,10 +25,10 @@ def test_voice_prefix_renames_only_known_tags():
 
 
 def test_comfy_subfolder_per_instance():
-    cfg = Config.model_validate({"paths": {"comfy_subfolder": "studio2"}})
+    cfg = Config.model_validate({"paths": {"comfy_subfolder": "channel2"}})
     scene = Scene.model_construct(id="03")
-    assert comfy_dir(cfg, "demo") == "studio2/demo"
-    assert comfy_prefix(cfg, "demo", "images", scene) == "studio2/demo/images/scene_03"
+    assert comfy_dir(cfg, "demo") == "channel2/demo"
+    assert comfy_prefix(cfg, "demo", "images", scene) == "channel2/demo/images/scene_03"
     assert comfy_prefix(Config(), "demo", "audio", scene) == "pipeline/demo/audio/scene_03"
 
 

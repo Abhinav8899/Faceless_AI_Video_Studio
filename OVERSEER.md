@@ -6,11 +6,11 @@ stage. Everything below runs in the studio folder.
 
 Run every stage detached so a closed terminal cannot kill it, then poll the log:
 
-    nohup bin/studio2 make scripts/<name>.json --until images > /tmp/<name>_images.log 2>&1 &
+    nohup bin/studio make scripts/<name>.json --until images > /tmp/<name>_images.log 2>&1 &
 
 FLUX 3 takes about 65 s per picture, so the images stage of a 10-minute video runs for about 2.5 hours.
 
-1. Check: `bin/studio2 check scripts/<name>.json`. Fix errors in the script (keep the user's wording; only
+1. Check: `bin/studio check scripts/<name>.json`. Fix errors in the script (keep the user's wording; only
    fix format, tags, digits, poses, and so on), then report any warnings that change the content.
    Also check era: no sound effect or headline the period could not have (no cannon before ~1350, no pistol
    before ~1500, no newspaper headline before ~1700), and every music/sfx file has its `.license.txt`.
@@ -21,7 +21,7 @@ FLUX 3 takes about 65 s per picture, so the images stage of a 10-minute video ru
    and every still/wan scene that shows it should list it (the checker warns when a prompt names a subject the
    scene does not list).
 3. Pictures: `--until images`. First look at `output/<project>/work/review/subjects_sheet.jpg` (run
-   `bin/studio2 review <project>` if it is not there yet): the portraits decide every subject scene. A bad portrait
+   `bin/studio review <project>` if it is not there yet): the portraits decide every subject scene. A bad portrait
    (wrong era, extra limbs, two subjects, cut off): change the subject's `design`/`look` or set `defaults.seed`
    differently, and run again; its portrait and all its scenes are redrawn. Then read `report.md` for scenes
    flagged "may not match its portrait" and look at those first. Then look at `output/<project>/work/review/images_sheet.jpg` (or build your own
@@ -38,7 +38,7 @@ FLUX 3 takes about 65 s per picture, so the images stage of a 10-minute video ru
    Dialogue: characters on-model, standing on the floor, not cut off, eyes steady while talking. Overlays:
    readable, not covering the subject (stat and headline cards default to the centre; give a `position` if
    they hide the action). Map scenes: the camera move and the route timing match the narration.
-5. Final: `bin/studio2 make <script>` (renders, makes thumbnails and publishes to `output/<project>/`). Read
+5. Final: `bin/studio make <script>` (renders, makes thumbnails and publishes to `output/<project>/`). Read
    `report.md`: every check must pass. Look at `final_contact_sheet.jpg` and `thumbnails_compare.jpg`, and
    check `captions.srt` exists. If the script has sound effects or music, listen to those moments: effects
    audible but not louder than the voice, music well under the narration.

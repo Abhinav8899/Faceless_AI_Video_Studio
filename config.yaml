@@ -11,7 +11,7 @@ paths:
   workflows_dir: workflows
   runs_dir: output                 # one folder per video: deliverables + work/ logs/ scripts/
   refs_dir: refs
-  comfy_subfolder: studio2         # subfolder of ComfyUI's input/ and output/ used by this studio
+  comfy_subfolder: studio          # subfolder of ComfyUI's input/ and output/ used by this studio
 
 workflows:
   tts: api/tts.api.json
@@ -55,7 +55,7 @@ tts:
   asr_use_forced_aligner: true
   output_format: flac
   voice_prefix: ""                # optional: voice files in ComfyUI/models/voices are named <prefix><voice>
-  voices:                         # design each with: bin/studio2 voice <name> "<description>"
+  voices:                         # design each with: studio voice <name> "<description>"
     - nar
 
 subjects:                     # consistent subjects (script `subjects` block) + automatic likeness check
