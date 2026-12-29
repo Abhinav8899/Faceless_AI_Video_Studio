@@ -48,7 +48,7 @@ revenue at the time of writing; check the current terms).
 
 Clone the repo (any folder name works; the command and service are always called `studio`):
 
-    git clone <this repo> studio
+    git clone https://github.com/Abhinav8899/Faceless_AI_Video_Studio.git studio
     cd studio
     python3 -m venv .venv
     .venv/bin/pip install -e . pytest
