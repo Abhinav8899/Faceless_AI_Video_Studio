@@ -209,3 +209,8 @@ its own names: in that copy change `CLI = "studio"` in `pipeline/studio.py`, `NA
 `bin/install-services` and the launcher file name in `bin/`, then give it its own `paths.comfy_subfolder` and
 `tts.voice_prefix` in `config.yaml` so the two never share ComfyUI files or voices. They share ComfyUI, the
 models and the GPU queue; `stop` leaves ComfyUI running while another studio's service is still on.
+
+## License
+
+The code is licensed under the MIT License, see [LICENSE](LICENSE). Bundled fonts and map data keep their own terms:
+see `assets/fonts/LICENSES.txt` and `assets/geo/LICENSE.txt`. Models are not included and have their own licenses.
